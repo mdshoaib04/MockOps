@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Info, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import InterviewerAvatar from '../components/InterviewerAvatar';
 import { DIFFICULTY_TIERS, INTERVIEWER_PANEL } from '../data/panel';
 import type { DifficultyTier } from '../types/interview';
 import {
@@ -192,25 +193,30 @@ export default function PanelPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold ${person.avatarBgClass}`}
-                      >
-                        {person.avatarInitials}
-                      </div>
+                      <InterviewerAvatar
+                        interviewerId={person.id}
+                        name={person.name}
+                        src={person.avatarSrc}
+                        size="lg"
+                        isSpeaking={isSpeaking}
+                        className="shrink-0"
+                      />
                       <div>
-                        <h2 className="text-lg font-bold text-slate-900">
-                          {person.name}
-                        </h2>
-                        <p className="text-xs font-medium text-slate-500">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="text-lg font-bold text-slate-900">
+                            {person.name}
+                          </h2>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${person.badgeClass}`}
+                          >
+                            {person.tierLabel}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-xs font-medium text-slate-500">
                           {person.role}
                         </p>
                       </div>
                     </div>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${person.badgeClass}`}
-                    >
-                      {person.tierLabel}
-                    </span>
                   </div>
 
                   <p className="mt-5 text-sm font-semibold text-slate-800">

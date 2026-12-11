@@ -21,6 +21,7 @@ import {
   AlertCircle,
   X,
 } from 'lucide-react';
+import InterviewerAvatar from '../components/InterviewerAvatar';
 import QuickStartGuide from '../components/QuickStartGuide';
 import { DIFFICULTY_TIERS, INTERVIEWER_PANEL, getInterviewerById } from '../data/panel';
 import { CLOUD_PROVIDERS, CLOUD_PROVIDER_LABELS, TRACK_LABELS } from '../data/tracks';
@@ -699,11 +700,13 @@ export default function SetupPage() {
                             : 'border-slate-200/70 bg-slate-50/50 opacity-85 hover:opacity-100'
                         }`}
                       >
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${person.avatarBgClass}`}
-                        >
-                          {person.avatarInitials}
-                        </div>
+                        <InterviewerAvatar
+                          interviewerId={person.id}
+                          name={person.name}
+                          src={person.avatarSrc}
+                          size="sm"
+                          className="shrink-0"
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
                             <p className="text-sm font-bold text-slate-900">
@@ -1144,13 +1147,23 @@ export default function SetupPage() {
                 </div>
               </dl>
 
-              <div className="mt-4 rounded-xl border border-[#FBCFE8]/70 bg-[#FDF2F8]/50 p-3.5 text-xs text-slate-600">
-                <p className="font-semibold text-[#7E1854]">
-                  {selectedInterviewer.name}&apos;s Opening Style:
-                </p>
-                <p className="mt-1 italic leading-relaxed">
-                  &ldquo;{selectedInterviewer.voiceGreeting}&rdquo;
-                </p>
+              <div className="mt-4 flex items-start gap-3 rounded-xl border border-[#FBCFE8]/70 bg-[#FDF2F8]/50 p-3.5 text-xs text-slate-600">
+                <InterviewerAvatar
+                  interviewerId={selectedInterviewer.id}
+                  name={selectedInterviewer.name}
+                  src={selectedInterviewer.avatarSrc}
+                  size="sm"
+                  isSpeaking={isSpeakingTest}
+                  className="shrink-0"
+                />
+                <div>
+                  <p className="font-semibold text-[#7E1854]">
+                    {selectedInterviewer.name}&apos;s Opening Style:
+                  </p>
+                  <p className="mt-1 italic leading-relaxed">
+                    &ldquo;{selectedInterviewer.voiceGreeting}&rdquo;
+                  </p>
+                </div>
               </div>
 
               <button

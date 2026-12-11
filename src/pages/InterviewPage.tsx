@@ -15,6 +15,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import InterviewerAvatar from '../components/InterviewerAvatar';
 import LabWorkspace from '../components/LabWorkspace';
 import { getInterviewerById } from '../data/panel';
 import {
@@ -604,61 +605,115 @@ function ActiveInterviewRoom({
 
       {/* Main Split Workspace */}
       <div className="mx-auto mt-5 grid max-w-[1440px] grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12">
-        {/* LEFT PANE (5 cols): Interviewer, Voice Controls & Transcript */}
+        {/* LEFT PANE (5 cols): Sakshaat-Style Live Call Frame, Voice Controls & Transcript */}
         <section className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-5">
-          {/* Interviewer Tile */}
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4">
-            <div className="flex items-center gap-3">
-              <div
-                className={`flex h-11 w-11 items-center justify-center rounded-full border text-sm font-bold ${persona.avatarBgClass}`}
-              >
-                {persona.avatarInitials}
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-bold text-slate-900">
-                    {persona.name}
-                  </h2>
-                  <span className="text-[11px] font-medium text-slate-500">
-                    {persona.role}
+          {/* Sakshaat-Style Live Video Call Stage */}
+          <div className="border-b border-slate-100 bg-gradient-to-b from-[#FDF2F8]/50 to-white p-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+              {/* Prominent Interviewer Portrait Frame */}
+              <div className="relative h-44 overflow-hidden rounded-2xl sm:col-span-8">
+                <InterviewerAvatar
+                  interviewerId={persona.id}
+                  name={persona.name}
+                  src={persona.avatarSrc}
+                  size="call"
+                  isSpeaking={isSpeaking}
+                />
+
+                {/* Top-right Speaking Voice Wave / Calm Status Badge */}
+                <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
+                  {isSpeaking ? (
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-semibold text-[#7E1854] shadow-xs backdrop-blur-xs"
+                      aria-label="Interviewer speaking"
+                    >
+                      <span className="flex h-3 items-center gap-0.5">
+                        <span className="animate-wave-1 h-2.5 w-0.5 rounded-full bg-[#7E1854]" />
+                        <span className="animate-wave-2 h-3 w-0.5 rounded-full bg-[#7C3AED]" />
+                        <span className="animate-wave-3 h-2 w-0.5 rounded-full bg-[#7E1854]" />
+                      </span>
+                      Speaking
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-slate-600 backdrop-blur-xs">
+                      Listening
+                    </span>
+                  )}
+
+                  {ttsSupported && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!ttsMuted) {
+                          stopSpeaking();
+                          setIsSpeaking(false);
+                        }
+                        setTtsMuted((prev) => !prev);
+                      }}
+                      title={
+                        ttsMuted
+                          ? 'Unmute interviewer voice'
+                          : 'Mute interviewer voice'
+                      }
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-xs backdrop-blur-xs hover:bg-white"
+                    >
+                      {ttsMuted ? (
+                        <VolumeX className="h-3.5 w-3.5 text-rose-500" />
+                      ) : (
+                        <Volume2 className="h-3.5 w-3.5 text-[#7E1854]" />
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Bottom Nameplate */}
+                <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2 rounded-xl bg-slate-900/72 px-3 py-1.5 text-white backdrop-blur-xs">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold leading-tight">
+                      {persona.name}
+                    </p>
+                    <p className="truncate text-[10px] text-slate-200">
+                      {persona.role}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#7E1854]/90 px-2 py-0.5 text-[10px] font-semibold">
+                    {persona.tierLabel}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500">{persona.tagline}</p>
               </div>
-            </div>
 
-            <div className="flex items-center gap-2">
-              {isSpeaking && (
-                <div
-                  className="flex h-7 items-center gap-0.5 rounded-full bg-[#FDF2F8] px-2.5"
-                  aria-label="Interviewer speaking"
-                >
-                  <span className="animate-wave-1 h-3 w-0.5 rounded-full bg-[#7E1854]" />
-                  <span className="animate-wave-2 h-4 w-0.5 rounded-full bg-[#7C3AED]" />
-                  <span className="animate-wave-3 h-2.5 w-0.5 rounded-full bg-[#7E1854]" />
-                  <span className="animate-wave-4 h-4 w-0.5 rounded-full bg-[#7C3AED]" />
+              {/* Candidate ("You") Tile */}
+              <div
+                className={`flex flex-col justify-between rounded-2xl border p-3.5 transition-all sm:col-span-4 ${
+                  isListening
+                    ? 'border-[#7C3AED] bg-[#F5F3FF]/70 ring-2 ring-[#7C3AED]/20'
+                    : 'border-slate-200/80 bg-[#FAF9F6]'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD6FE] bg-white text-xs font-bold text-[#6D28D9]">
+                    YOU
+                  </span>
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      isListening ? 'bg-[#7C3AED] animate-pulse' : 'bg-slate-300'
+                    }`}
+                  />
                 </div>
-              )}
-              {ttsSupported && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!ttsMuted) {
-                      stopSpeaking();
-                      setIsSpeaking(false);
-                    }
-                    setTtsMuted((prev) => !prev);
-                  }}
-                  title={ttsMuted ? 'Unmute interviewer voice' : 'Mute interviewer voice'}
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-[#FAF9F6] text-slate-600 hover:text-slate-900"
-                >
-                  {ttsMuted ? (
-                    <VolumeX className="h-4 w-4 text-rose-500" />
-                  ) : (
-                    <Volume2 className="h-4 w-4 text-[#7E1854]" />
-                  )}
-                </button>
-              )}
+                <div className="mt-3">
+                  <p className="text-xs font-bold text-slate-900">You</p>
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    {isListening
+                      ? 'Speaking live...'
+                      : sttSupported
+                      ? 'Mic & Keyboard ready'
+                      : 'Keyboard mode'}
+                  </p>
+                </div>
+                <p className="mt-2 truncate text-[10px] font-medium text-[#7E1854]">
+                  {persona.tagline}
+                </p>
+              </div>
             </div>
           </div>
 

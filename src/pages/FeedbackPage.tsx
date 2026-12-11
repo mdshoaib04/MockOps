@@ -17,6 +17,7 @@ import {
   VolumeX,
   XCircle,
 } from 'lucide-react';
+import InterviewerAvatar from '../components/InterviewerAvatar';
 import { getInterviewerById } from '../data/panel';
 import { CLOUD_PROVIDER_LABELS, TRACK_LABELS } from '../data/tracks';
 import type { HiringVerdict } from '../types/interview';
@@ -182,13 +183,25 @@ export default function FeedbackPage() {
                 </span>
               </div>
 
-              <h1 className="font-editorial mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                {record.scenarioTitle}
-              </h1>
-              <p className="mt-1 text-xs text-slate-500">
-                {record.config.mode === 'mock' ? 'Mock Interview' : 'Study & Drill'} ·{' '}
-                Completed {new Date(record.completedAt).toLocaleString()}
-              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <InterviewerAvatar
+                  interviewerId={persona.id}
+                  name={persona.name}
+                  src={persona.avatarSrc}
+                  size="sm"
+                  isSpeaking={speakingDebrief}
+                  className="shrink-0"
+                />
+                <div>
+                  <h1 className="font-editorial text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                    {record.scenarioTitle}
+                  </h1>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {record.config.mode === 'mock' ? 'Mock Interview' : 'Study & Drill'} ·{' '}
+                    Completed {new Date(record.completedAt).toLocaleString()}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center gap-3">

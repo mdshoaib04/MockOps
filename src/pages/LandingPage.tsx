@@ -14,6 +14,7 @@ import {
   Terminal,
   Users,
 } from 'lucide-react';
+import InterviewerAvatar from '../components/InterviewerAvatar';
 import LivePreviewCard from '../components/LivePreviewCard';
 import QuickStartGuide from '../components/QuickStartGuide';
 import { INTERVIEWER_PANEL } from '../data/panel';
@@ -307,11 +308,13 @@ export default function LandingPage() {
                     key={person.id}
                     className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-[#FAF9F6] p-2.5"
                   >
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${person.avatarBgClass}`}
-                    >
-                      {person.avatarInitials}
-                    </span>
+                    <InterviewerAvatar
+                      interviewerId={person.id}
+                      name={person.name}
+                      src={person.avatarSrc}
+                      size="xs"
+                      className="shrink-0"
+                    />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">
                         {person.name}

@@ -110,6 +110,7 @@ export default function Navbar() {
   const isPanelActive = location.pathname === '/panel';
   const isDashboardActive = location.pathname === '/dashboard';
   const isHomeActive = location.pathname === '/';
+  const isInLiveInterview = location.pathname === '/interview';
 
   return (
     <header
@@ -258,15 +259,22 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Primary Pill CTA */}
+        {/* Primary Pill CTA — hidden when already inside an active interview */}
         <div className="hidden items-center md:flex">
-          <Link
-            to="/setup"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#7E1854] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#7E1854]/20 transition-all hover:bg-[#6B1246] active:scale-[0.99]"
-          >
-            Start Practice
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          {isInLiveInterview ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FBCFE8] bg-[#FDF2F8] px-4 py-2 text-xs font-semibold text-[#7E1854]">
+              <span className="h-2 w-2 rounded-full bg-[#7E1854] animate-pulse" />
+              Live Session Active
+            </span>
+          ) : (
+            <Link
+              to="/setup"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#7E1854] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#7E1854]/20 transition-all hover:bg-[#6B1246] active:scale-[0.99]"
+            >
+              Start Practice
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
 
         {/* Mobile menu button */}
@@ -325,15 +333,17 @@ export default function Navbar() {
             >
               Dashboard
             </Link>
-            <div className="pt-2">
-              <Link
-                to="/setup"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7E1854] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6B1246]"
-              >
-                Start Practice
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            {!isInLiveInterview && (
+              <div className="pt-2">
+                <Link
+                  to="/setup"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7E1854] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6B1246]"
+                >
+                  Start Practice
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
