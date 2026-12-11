@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-plum: #7E1854;
+  --color-plum-hover: #6B1246;
+  --color-royal: #7C3AED;
+  --color-royal-hover: #6D28D9;
+  --color-blush: #FDF2F8;
+  --color-lavender: #F5F3FF;
+  --color-terminal: #0F172A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #0F172A;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-wave-1 {
+  animation: wave-pulse 1.1s ease-in-out infinite;
+}
+.animate-wave-2 {
+  animation: wave-pulse 1.1s ease-in-out 0.15s infinite;
+}
+.animate-wave-3 {
+  animation: wave-pulse 1.1s ease-in-out 0.3s infinite;
+}
+.animate-wave-4 {
+  animation: wave-pulse 1.1s ease-in-out 0.45s infinite;
+}
+.animate-wave-5 {
+  animation: wave-pulse 1.1s ease-in-out 0.6s infinite;
+}
