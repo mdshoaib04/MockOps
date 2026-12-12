@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/mockops-logo.jpg" alt="MockOps — AI Interview & Infra Labs" width="240" />
+</p>
+
 # MockOps — Free Cloud, Networking & DevOps Interview Studio
 
 **MockOps** is a 100% free, zero-API, client-side web application for **Networking, Cloud (AWS, Azure, Google Cloud / GCP, General Multi-Cloud), and DevOps** interview & hands-on lab preparation. Designed for both **non-technical freshers** taking their very first infrastructure interview and experienced engineers preparing for Real Round and Bar-raiser technical loops.

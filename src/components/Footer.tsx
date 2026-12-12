@@ -29,9 +29,7 @@ export default function Footer() {
           {/* Column 1: Brand + Tagline + Bio + Badge */}
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3 focus:outline-none">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm">
-                <BrandMark className="h-8 w-8" />
-              </div>
+              <BrandMark className="h-11 w-11 rounded-2xl border-white/15 bg-[#F9F8F6] shadow-sm" />
               <div>
                 <span className="font-editorial block text-xl font-bold leading-tight tracking-tight text-white">
                   Mock<span className="italic text-[#F472B6]">Ops</span>
