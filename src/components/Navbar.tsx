@@ -119,8 +119,8 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 focus:outline-none">
-          <BrandMark className="h-9 w-9" />
+        <Link to="/" className="flex items-center gap-2 focus:outline-none">
+          <BrandMark className="h-11 w-12" />
           <div className="flex items-baseline gap-2">
             <span className="font-editorial text-xl font-bold tracking-tight text-slate-900">
               Mock<span className="italic text-[#7E1854]">Ops</span>
