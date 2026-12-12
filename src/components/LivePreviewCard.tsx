@@ -85,17 +85,18 @@ export default function LivePreviewCard() {
 
       {/* Sakshaat-style Live Call Tiles */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
-        {/* AI Interviewer Prominent Portrait Call Frame */}
+        {/* AI Interviewer Prominent 16:9 Video Call Frame */}
         <div className="rounded-2xl border border-[#FBCFE8] bg-gradient-to-br from-[#FDF2F8]/80 to-white p-3 sm:col-span-7">
-          <div className="relative h-40 w-full overflow-hidden rounded-xl">
+          <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-900">
             <InterviewerAvatar
               interviewerId="riddhi"
               name="Riddhi"
-              src="/avatars/riddhi.jpg"
+              src="/avatars/call-riddhi.jpg"
               size="call"
               isSpeaking
             />
-            <div className="absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-[#7E1854] shadow-xs backdrop-blur-xs">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/65 to-transparent" />
+            <div className="absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-semibold text-[#7E1854] shadow-xs backdrop-blur-xs">
               <span className="flex h-3 items-center gap-0.5">
                 <span className="animate-wave-1 h-2.5 w-0.5 rounded-full bg-[#7E1854]" />
                 <span className="animate-wave-2 h-3 w-0.5 rounded-full bg-[#7C3AED]" />
@@ -103,16 +104,10 @@ export default function LivePreviewCard() {
               </span>
               Speaking
             </div>
-            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-xl bg-slate-900/70 px-2.5 py-1.5 text-white backdrop-blur-xs">
-              <div>
-                <p className="text-xs font-bold leading-none">Riddhi</p>
-                <p className="mt-0.5 text-[10px] text-slate-200">
-                  Cloud &amp; Network Architect
-                </p>
-              </div>
-              <span className="rounded-full bg-[#7E1854]/90 px-2 py-0.5 text-[9px] font-semibold">
-                AI Panel
-              </span>
+            <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-slate-950/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
+              <span>Riddhi</span>
+              <span className="text-slate-300">·</span>
+              <span className="text-[#F9A8D4]">Cloud Architect</span>
             </div>
           </div>
 

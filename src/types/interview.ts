@@ -36,6 +36,7 @@ export interface InterviewerPersona {
   voicePreference: InterviewerVoicePreference;
   avatarInitials: string;
   avatarSrc: string;
+  callSrc: string;
   badgeClass: string;
   avatarBgClass: string;
 }

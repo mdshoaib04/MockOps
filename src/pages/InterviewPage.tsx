@@ -607,18 +607,22 @@ function ActiveInterviewRoom({
       <div className="mx-auto mt-5 grid max-w-[1440px] grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12">
         {/* LEFT PANE (5 cols): Sakshaat-Style Live Call Frame, Voice Controls & Transcript */}
         <section className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-5">
-          {/* Sakshaat-Style Live Video Call Stage */}
+          {/* Live Meeting Video Call Stage (16:9 Webcam Framing) */}
           <div className="border-b border-slate-100 bg-gradient-to-b from-[#FDF2F8]/50 to-white p-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-              {/* Prominent Interviewer Portrait Frame */}
-              <div className="relative h-44 overflow-hidden rounded-2xl sm:col-span-8">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-stretch">
+              {/* Prominent 16:9 Interviewer Video Call Tile */}
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-900 sm:col-span-8">
                 <InterviewerAvatar
+                  key={persona.id}
                   interviewerId={persona.id}
                   name={persona.name}
-                  src={persona.avatarSrc}
+                  src={persona.callSrc}
                   size="call"
                   isSpeaking={isSpeaking}
                 />
+
+                {/* Subtle bottom gradient only at the very bottom edge for crisp corner label */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/65 to-transparent" />
 
                 {/* Top-right Speaking Voice Wave / Calm Status Badge */}
                 <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
@@ -666,17 +670,11 @@ function ActiveInterviewRoom({
                   )}
                 </div>
 
-                {/* Bottom Nameplate */}
-                <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2 rounded-xl bg-slate-900/72 px-3 py-1.5 text-white backdrop-blur-xs">
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold leading-tight">
-                      {persona.name}
-                    </p>
-                    <p className="truncate text-[10px] text-slate-200">
-                      {persona.role}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-[#7E1854]/90 px-2 py-0.5 text-[10px] font-semibold">
+                {/* Compact Google-Meet-style Bottom-Left Corner Tag (never blocks face/chin) */}
+                <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 rounded-full bg-slate-950/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+                  <span>{persona.name}</span>
+                  <span className="text-slate-300">·</span>
+                  <span className="text-[10px] font-medium text-[#F9A8D4]">
                     {persona.tierLabel}
                   </span>
                 </div>
@@ -700,7 +698,7 @@ function ActiveInterviewRoom({
                     }`}
                   />
                 </div>
-                <div className="mt-3">
+                <div className="mt-2">
                   <p className="text-xs font-bold text-slate-900">You</p>
                   <p className="mt-0.5 text-[10px] text-slate-500">
                     {isListening
@@ -710,9 +708,14 @@ function ActiveInterviewRoom({
                       : 'Keyboard mode'}
                   </p>
                 </div>
-                <p className="mt-2 truncate text-[10px] font-medium text-[#7E1854]">
-                  {persona.tagline}
-                </p>
+                <div className="mt-2 border-t border-slate-200/70 pt-2">
+                  <p className="truncate text-[10px] font-semibold text-slate-700">
+                    {persona.role}
+                  </p>
+                  <p className="mt-0.5 truncate text-[10px] text-[#7E1854]">
+                    {persona.tagline}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

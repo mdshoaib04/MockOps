@@ -247,12 +247,21 @@ export default function InterviewerAvatar({
   isSpeaking = false,
   className = '',
 }: InterviewerAvatarProps) {
-  const defaultPath = src ?? `/avatars/${interviewerId}.jpg`;
-  const [imgFailed, setImgFailed] = useState(false);
+  const defaultPath =
+    src ??
+    (size === 'call'
+      ? `/avatars/call-${interviewerId}.jpg`
+      : `/avatars/${interviewerId}.jpg`);
+  const fallbackProfilePath = `/avatars/${interviewerId}.jpg`;
+  const [stage, setStage] = useState<'primary' | 'profile' | 'svg'>('primary');
 
   const haloClasses = isSpeaking
     ? 'ring-2 ring-[#7C3AED]/60 shadow-lg shadow-[#7E1854]/20'
     : 'ring-1 ring-slate-200/90';
+
+  const activeSrc = stage === 'primary' ? defaultPath : fallbackProfilePath;
+  const imgPositionClass =
+    size === 'call' ? 'object-cover object-[50%_20%]' : 'object-cover object-top';
 
   return (
     <div
@@ -263,12 +272,18 @@ export default function InterviewerAvatar({
           isSpeaking ? 'animate-call-breathe' : 'scale-100'
         }`}
       >
-        {!imgFailed ? (
+        {stage !== 'svg' ? (
           <img
-            src={defaultPath}
+            src={activeSrc}
             alt={`${name} — AI Interviewer`}
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover object-top"
+            onError={() => {
+              if (stage === 'primary' && defaultPath !== fallbackProfilePath) {
+                setStage('profile');
+              } else {
+                setStage('svg');
+              }
+            }}
+            className={`h-full w-full ${imgPositionClass}`}
             loading="eager"
           />
         ) : (
