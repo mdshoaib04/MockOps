@@ -261,7 +261,7 @@ export default function InterviewerAvatar({
 
   const activeSrc = stage === 'primary' ? defaultPath : fallbackProfilePath;
   const imgPositionClass =
-    size === 'call' ? 'object-cover object-[50%_20%]' : 'object-cover object-top';
+    size === 'call' ? 'object-cover object-center' : 'object-cover object-top';
 
   return (
     <div
