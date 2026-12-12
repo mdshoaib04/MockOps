@@ -119,11 +119,16 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-1.5 focus:outline-none">
+        <Link to="/" className="flex items-center gap-2 focus:outline-none">
           <BrandMark className="h-11 w-12" />
-          <span className="font-editorial text-[21px] font-bold tracking-tight text-slate-900">
-            Mock<span className="italic text-[#7E1854]">Ops</span>
-          </span>
+          <div className="flex flex-col justify-center">
+            <span className="font-editorial text-[22px] font-bold leading-none tracking-tight text-slate-900">
+              Mock<span className="italic text-[#7E1854]">Ops</span>
+            </span>
+            <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#7E1854]">
+              CLOUD · NETWORK · DEVOPS
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Pill Nav */}
